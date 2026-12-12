@@ -1,3 +1,4 @@
+ 
 <!DOCTYPE html>
 <html lang="hy">
 <head>
@@ -5,39 +6,169 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Օրվա գործ</title>
 <style>
-body {
-  font-family: Arial, sans-serif;
-  background: #f4f6f9;
-  margin: 0;
-  text-align: center;
+*{box-sizing:border-box}
+body{
+margin:0;
+font-family:Arial,sans-serif;
+background:#f1f5f9;
+color:#172033;
 }
-header {
-  background: #163d72;
-  color: white;
-  padding: 25px;
+header{
+background:#12365b;
+color:white;
+padding:30px 15px;
+text-align:center;
 }
-button {
-  background: #163d72;
-  color: white;
-  padding: 16px;
-  margin: 10px;
-  border: none;
-  border-radius: 10px;
-  width: 85%;
-  font-size: 18px;
+h1{margin:10px 0}
+main{max-width:700px;margin:auto;padding:16px}
+button{
+background:#165dba;
+color:white;
+border:0;
+padding:15px;
+border-radius:10px;
+font-size:16px;
+width:100%;
+margin:5px 0;
+cursor:pointer;
 }
+.green{background:#16834b}
+section{
+background:white;
+padding:20px;
+border-radius:14px;
+margin:15px 0;
+}
+input,select,textarea{
+width:100%;
+padding:13px;
+margin:7px 0;
+border:1px solid #ccd4df;
+border-radius:8px;
+font-size:16px;
+}
+footer{
+text-align:center;
+padding:25px;
+color:#64748b;
+}
+[hidden]{display:none!important}
 </style>
 </head>
 <body>
+
 <header>
-<h1>ՕՐՎԱ ԳՈՐԾ</h1>
-<p>Քո հնարավորությունների հարթակը</p>
+<div style="font-size:45px">💼</div>
+<h1>Օրվա գործ</h1>
+<p>Քո ժամանակը, քո հնարավորությունը</p>
 </header>
+
+<main>
+
+<button onclick="show('jobs')">
+🔍 Գտնել աշխատանք
+</button>
+
+<button onclick="show('products')">
+🛒 Գնել ապրանք
+</button>
+
+<button class="green" onclick="show('add')">
+＋ Ավելացնել հայտարարություն
+</button>
+
+<section id="home">
 <h2>Բարի գալուստ</h2>
-<button>Գտնել աշխատանք</button>
-<button>Առաջարկել աշխատանք</button>
-<button>Գնել ապրանք</button>
-<button>Վաճառել ապրանք</button>
-<button>Տեղադրել հայտարարություն</button>
+<p>Գտիր օրվա աշխատանք, առաջարկիր ծառայություն կամ վաճառիր ապրանք։</p>
+<p>📍 Երևան, Հայաստան</p>
+</section>
+
+<section id="jobs" hidden>
+<h2>Օրվա աշխատանքներ</h2>
+<p>Հրապարակված աշխատանքներ դեռ չկան։</p>
+</section>
+
+<section id="products" hidden>
+<h2>Առք և վաճառք</h2>
+<p>Հրապարակված ապրանքներ դեռ չկան։</p>
+</section>
+
+<section id="add" hidden>
+<h2>Նոր հայտարարություն</h2>
+
+<form id="listing">
+
+<input name="name" placeholder="Անուն" required>
+
+<input name="phone" type="tel"
+placeholder="Հեռախոսահամար" required>
+
+<select name="category" required>
+<option value="">Ընտրել բաժինը</option>
+<option>Օրվա աշխատանք</option>
+<option>Բեռնափոխադրում</option>
+<option>Շինարարություն</option>
+<option>Մաքրություն</option>
+<option>Առաքում</option>
+<option>Ծառայություններ</option>
+<option>Ապրանքների վաճառք</option>
+<option>Այլ</option>
+</select>
+
+<input name="title"
+placeholder="Հայտարարության վերնագիր" required>
+
+<textarea name="description"
+placeholder="Մանրամասն նկարագրություն" required>
+</textarea>
+
+<input name="price" type="number" min="0"
+placeholder="Գումար (դրամ)" required>
+
+<button class="green" type="submit">
+Պահպանել հայտը
+</button>
+
+</form>
+
+<p id="message"></p>
+</section>
+
+</main>
+
+<footer>
+© 2026 Օրվա գործ | Հայաստան
+</footer>
+
+<script>
+function show(id){
+document.querySelectorAll('main section')
+.forEach(s=>s.hidden=true);
+document.getElementById(id).hidden=false;
+}
+
+document.getElementById('listing')
+.addEventListener('submit',function(e){
+e.preventDefault();
+const data=Object.fromEntries(new FormData(this));
+data.status='pending';
+try{
+const items=JSON.parse(
+localStorage.getItem('orvaGorc')||'[]'
+);
+items.push(data);
+localStorage.setItem(
+'orvaGorc',JSON.stringify(items)
+);
+document.getElementById('message').textContent=
+'Հայտը պահպանվել է այս սարքում։';
+this.reset();
+}catch(error){
+document.getElementById('message').textContent=
+'Չհաջողվեց պահպանել հայտը։';
+}
+});
+</script>
+
 </body>
 </html>

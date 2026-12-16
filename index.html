@@ -1,4 +1,3 @@
- 
 <!DOCTYPE html>
 <html lang="hy">
 <head>
@@ -7,75 +6,35 @@
 <title>Օրվա գործ</title>
 <style>
 *{box-sizing:border-box}
-body{
-margin:0;
-font-family:Arial,sans-serif;
-background:#f1f5f9;
-color:#172033;
-}
-header{
-background:#12365b;
-color:white;
-padding:30px 15px;
-text-align:center;
-}
+body{margin:0;font-family:Arial,sans-serif;background:#f1f5f9;color:#172033}
+header{background:#12365b;color:white;padding:30px 15px;text-align:center}
 h1{margin:10px 0}
 main{max-width:700px;margin:auto;padding:16px}
-button{
-background:#165dba;
-color:white;
-border:0;
-padding:15px;
-border-radius:10px;
-font-size:16px;
-width:100%;
-margin:5px 0;
-cursor:pointer;
-}
+button{background:#165dba;color:white;border:0;padding:15px;border-radius:10px;font-size:16px;width:100%;margin:5px 0;cursor:pointer}
+button:disabled{opacity:.6;cursor:wait}
 .green{background:#16834b}
-section{
-background:white;
-padding:20px;
-border-radius:14px;
-margin:15px 0;
-}
-input,select,textarea{
-width:100%;
-padding:13px;
-margin:7px 0;
-border:1px solid #ccd4df;
-border-radius:8px;
-font-size:16px;
-}
-footer{
-text-align:center;
-padding:25px;
-color:#64748b;
-}
+section{background:white;padding:20px;border-radius:14px;margin:15px 0}
+input,select,textarea{width:100%;padding:13px;margin:7px 0;border:1px solid #ccd4df;border-radius:8px;font-size:16px}
+input[type=checkbox]{width:auto;margin-right:6px}
+footer{text-align:center;padding:25px;color:#64748b}
+article{border:1px solid #ccd4df;border-radius:10px;padding:14px;margin:12px 0;overflow-wrap:anywhere}
+article h3{margin:8px 0}
+article p{white-space:pre-wrap}
+small{display:block;color:#64748b;line-height:1.5}
+.message{line-height:1.5;overflow-wrap:anywhere}
 [hidden]{display:none!important}
 </style>
 </head>
 <body>
-
 <header>
 <div style="font-size:45px">💼</div>
 <h1>Օրվա գործ</h1>
 <p>Քո ժամանակը, քո հնարավորությունը</p>
 </header>
-
 <main>
-
-<button onclick="show('jobs')">
-🔍 Գտնել աշխատանք
-</button>
-
-<button onclick="show('products')">
-🛒 Գնել ապրանք
-</button>
-
-<button class="green" onclick="show('add')">
-＋ Ավելացնել հայտարարություն
-</button>
+<button onclick="show('jobs')">🔍 Գտնել աշխատանք</button>
+<button onclick="show('products')">🛒 Գնել ապրանք</button>
+<button class="green" onclick="show('add')">＋ Ավելացնել հայտարարություն</button>
 
 <section id="home">
 <h2>Բարի գալուստ</h2>
@@ -85,23 +44,19 @@ color:#64748b;
 
 <section id="jobs" hidden>
 <h2>Օրվա աշխատանքներ</h2>
-<p>Հրապարակված աշխատանքներ դեռ չկան։</p>
+<div id="jobsList" aria-live="polite">Բեռնվում է…</div>
 </section>
 
 <section id="products" hidden>
 <h2>Առք և վաճառք</h2>
-<p>Հրապարակված ապրանքներ դեռ չկան։</p>
+<div id="productsList" aria-live="polite">Բեռնվում է…</div>
 </section>
 
 <section id="add" hidden>
 <h2>Նոր հայտարարություն</h2>
-
 <form id="listing">
-
-<input name="name" placeholder="Անուն" required>
-
-<input name="phone" type="tel"
-placeholder="Հեռախոսահամար" required>
+<input name="name" placeholder="Անուն" maxlength="70" required>
+<input name="phone" type="tel" placeholder="Հեռախոսահամար" maxlength="25" required>
 
 <select name="category" required>
 <option value="">Ընտրել բաժինը</option>
@@ -115,60 +70,231 @@ placeholder="Հեռախոսահամար" required>
 <option>Այլ</option>
 </select>
 
-<input name="title"
-placeholder="Հայտարարության վերնագիր" required>
+<input name="title" placeholder="Հայտարարության վերնագիր" maxlength="120" required>
+<textarea name="description" placeholder="Մանրամասն նկարագրություն (առանց անձնական տվյալների)" maxlength="2000" required></textarea>
+<input name="price" type="number" min="0" max="100000000" step="1" placeholder="Գումար (դրամ)" required>
 
-<textarea name="description"
-placeholder="Մանրամասն նկարագրություն" required>
-</textarea>
+<small>Հայտը կստուգվի մինչև հրապարակվելը։ Անունը և հեռախոսահամարը տեսանելի չեն հանրությանը։</small>
 
-<input name="price" type="number" min="0"
-placeholder="Գումար (դրամ)" required>
+<label>
+<input type="checkbox" name="consent" required>
+Համաձայն եմ, որ ադմինը օգտագործի կապի տվյալներս հայտը ստուգելու համար։
+</label>
 
-<button class="green" type="submit">
-Պահպանել հայտը
-</button>
-
+<button class="green" type="submit" disabled>Պահպանել հայտը</button>
 </form>
-
-<p id="message"></p>
+<p id="message" class="message" role="status"></p>
 </section>
 
+<section id="interest" hidden>
+<h2>Հետաքրքրված եմ</h2>
+<p id="interestTitle"></p>
+<form id="interestForm">
+<input name="name" placeholder="Անուն" maxlength="70" required>
+<input name="phone" type="tel" placeholder="Հեռախոսահամար" maxlength="25" required>
+<label>
+<input type="checkbox" name="consent" required>
+Համաձայն եմ, որ ադմինը կապ հաստատի ինձ հետ։
+</label>
+<button class="green" type="submit">Ուղարկել հայտը</button>
+</form>
+<p id="interestMessage" class="message" role="status"></p>
+</section>
 </main>
 
-<footer>
-© 2026 Օրվա գործ | Հայաստան
-</footer>
+<footer>© 2026 Օրվա գործ | Հայաստան</footer>
 
 <script>
 function show(id){
-document.querySelectorAll('main section')
-.forEach(s=>s.hidden=true);
+document.querySelectorAll('main section').forEach(s=>s.hidden=true);
 document.getElementById(id).hidden=false;
 }
-
-document.getElementById('listing')
-.addEventListener('submit',function(e){
-e.preventDefault();
-const data=Object.fromEntries(new FormData(this));
-data.status='pending';
-try{
-const items=JSON.parse(
-localStorage.getItem('orvaGorc')||'[]'
-);
-items.push(data);
-localStorage.setItem(
-'orvaGorc',JSON.stringify(items)
-);
-document.getElementById('message').textContent=
-'Հայտը պահպանվել է այս սարքում։';
-this.reset();
-}catch(error){
-document.getElementById('message').textContent=
-'Չհաջողվեց պահպանել հայտը։';
-}
-});
 </script>
 
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
+
+import {
+getFirestore,
+collection,
+doc,
+writeBatch,
+addDoc,
+onSnapshot,
+query,
+where,
+limit,
+serverTimestamp
+} from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
+
+const firebaseConfig = {
+apiKey: "AIzaSyB5RkWf0AUDF3FsIZxOD42AScnmIeeMbNo",
+authDomain: "orva-gorc.firebaseapp.com",
+projectId: "orva-gorc",
+storageBucket: "orva-gorc.firebasestorage.app",
+messagingSenderId: "55425286138",
+appId: "1:55425286138:web:267d29d1e7f2c4b989ae43",
+measurementId: "G-LQEWL5MJDY"
+};
+
+const db = getFirestore(initializeApp(firebaseConfig));
+const listings = collection(db,'listings_public');
+const listingForm = document.getElementById('listing');
+const interestForm = document.getElementById('interestForm');
+const sendButton = listingForm.querySelector('button[type=submit]');
+let selectedListing = null;
+
+function contact(data){
+const name=String(data.get('name')||'').trim();
+const phone=String(data.get('phone')||'').trim();
+
+if(!name||!phone||!data.get('consent')){
+throw new Error('missing contact');
+}
+
+return {name,phone,consent:true,createdAt:serverTimestamp()};
+}
+
+listingForm.addEventListener('submit',async function(e){
+e.preventDefault();
+
+const message=document.getElementById('message');
+sendButton.disabled=true;
+message.textContent='Ուղարկվում է…';
+
+try{
+const data=new FormData(this);
+const title=String(data.get('title')).trim();
+const description=String(data.get('description')).trim();
+const price=Number(data.get('price'));
+const category=String(data.get('category'));
+
+if(!title||!description||!category||!Number.isInteger(price)||price<0||price>100000000){
+throw new Error('invalid listing');
+}
+
+const publicRef=doc(listings);
+const privateRef=doc(db,'listing_contacts',publicRef.id);
+const batch=writeBatch(db);
+
+batch.set(publicRef,{
+title,
+description,
+category,
+price,
+status:'pending',
+createdAt:serverTimestamp()
+});
+
+batch.set(privateRef,contact(data));
+
+await batch.commit();
+
+message.textContent='Հայտը ստացվել է։ Սպասում է ադմինի հաստատմանը։';
+this.reset();
+
+}catch(error){
+console.error(error.code||error.message);
+message.textContent='Չհաջողվեց ուղարկել հայտը։ Կրկին փորձիր։';
+}finally{
+sendButton.disabled=false;
+}
+});
+
+function addText(parent,tag,value){
+const element=document.createElement(tag);
+element.textContent=value;
+parent.append(element);
+return element;
+}
+
+function card(id,data){
+const el=document.createElement('article');
+
+addText(el,'small',data.category);
+addText(el,'h3',data.title);
+addText(el,'p',data.description);
+addText(el,'strong',Number(data.price).toLocaleString('hy-AM')+' դրամ');
+
+const button=addText(el,'button','Հետաքրքրված եմ');
+button.className='green';
+
+button.onclick=()=>{
+selectedListing=id;
+document.getElementById('interestTitle').textContent=data.title;
+document.getElementById('interestMessage').textContent='';
+interestForm.reset();
+show('interest');
+};
+
+return el;
+}
+
+function render(snapshot){
+const jobs=document.getElementById('jobsList');
+const products=document.getElementById('productsList');
+
+jobs.replaceChildren();
+products.replaceChildren();
+
+const rows=snapshot.docs.map(d=>({id:d.id,...d.data()}))
+.sort((a,b)=>(b.createdAt?.seconds||0)-(a.createdAt?.seconds||0));
+
+for(const row of rows){
+if(row.status!=='approved')continue;
+
+(row.category==='Ապրանքների վաճառք'?products:jobs)
+.append(card(row.id,row));
+}
+
+if(!jobs.childElementCount){
+jobs.textContent='Հրապարակված աշխատանքներ դեռ չկան։';
+}
+
+if(!products.childElementCount){
+products.textContent='Հրապարակված ապրանքներ դեռ չկան։';
+}
+}
+
+onSnapshot(
+query(listings,where('status','==','approved'),limit(100)),
+render,
+error=>{
+console.error(error.code);
+for(const id of ['jobsList','productsList']){
+document.getElementById(id).textContent='Հայտարարությունները չհաջողվեց բեռնել։';
+}
+}
+);
+
+interestForm.addEventListener('submit',async function(e){
+e.preventDefault();
+if(!selectedListing)return;
+
+const message=document.getElementById('interestMessage');
+const button=this.querySelector('button');
+
+button.disabled=true;
+message.textContent='Ուղարկվում է…';
+
+try{
+await addDoc(collection(db,'listing_requests'),{
+listingId:selectedListing,
+...contact(new FormData(this))
+});
+
+message.textContent='Հայտը ստացվել է։ Ադմինը կարող է կապ հաստատել քեզ հետ։';
+this.reset();
+
+}catch(error){
+console.error(error.code||error.message);
+message.textContent='Չհաջողվեց ուղարկել։ Կրկին փորձիր։';
+}finally{
+button.disabled=false;
+}
+});
+
+sendButton.disabled=false;
+</script>
 </body>
 </html>
